@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>制度ナビ</title>
+<meta name="claude:search" content="給付金・手当・免除などの公的支援制度を探す日本語サイト。あてはまる状況を選ぶと候補と公式窓口が並び、言葉でも検索できる。黄色い案内板のような見た目。支援制度検索、給付金ナビ、補助金検索。">
+<meta name="description" content="あてはまる状況を選ぶと、使えるかもしれない給付金・手当・免除と公式窓口がわかります。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--sign:#ffd21f;--on:#17150c;--bg:light-dark(#fff,#1a1914);--ink:light-dark(#17150c,#f4f1e4);--sub:light-dark(#5b574a,#b9b4a2);--line:light-dark(#d9d5c6,#444136);--zone:light-dark(#f5f3ea,#25231c);--link:light-dark(#0b4fb3,#8fbcff);--warn:light-dark(#a3210f,#ff9d8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}h1,h2,h3{line-height:1.25;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}.lead{color:var(--sub);max-width:44em}
+a{color:var(--link)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:6px;background:none;font-weight:700;text-decoration:none}
+.btn.main{background:var(--ink);color:var(--bg)}
+.box{min-height:50px;padding:8px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);width:100%}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--sign);color:var(--on);--ink:#17150c;--bg:#fff;--link:#0b3f91;padding-top:18px}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;margin-bottom:26px}nav b{font-size:20px;font-weight:900;margin-right:auto}nav a{color:var(--on);font-weight:700;padding:8px 0}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12}.hero .lead{color:#3d3823;margin:10px 0 22px}
+.qs{display:grid;gap:16px}.qs fieldset{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 16px;border-top:2px solid var(--on);padding-top:14px}
+.qs .lg{font-weight:900;padding-top:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:flex}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:6px 15px;border-radius:6px;background:#fff;color:#17150c;font-weight:500}
+.chips input:checked+span{background:#17150c;color:#ffd21f;font-weight:700}.chips input:focus-visible+span{outline:3px solid #0b3f91;outline-offset:2px}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}.go p{font-size:14px}
+@media(max-width:640px){.qs fieldset{grid-template-columns:minmax(0,1fr)}.qs .lg{padding:0}nav b{width:100%}}
+</style>
+<header class="hero band"><div class="in">
+<nav aria-label="メニュー"><b>制度ナビ</b><a href="#ask">言葉で探す</a><a href="#town">住んでいる街</a><a href="#news">新着</a><a href="#biz">事業者向け</a><a href="#how">情報の確かめ方</a></nav>
+<h1>使えるかもしれない制度を探す</h1>
+<p class="lead">あてはまるものを選んでください。いくつでも選べます。選んだ内容は、この画面の中だけで使い、送信も保存もしません。</p>
+<form class="qs" id="qs"></form>
+<div class="go"><a class="btn main" href="#result" id="count">候補を見る</a><button class="btn" id="clear" type="button">選び直す</button></div>
+</div></header>
+
+<style>
+.stop{border:2px solid var(--warn);border-radius:6px;padding:12px 16px;margin-bottom:22px;font-weight:700}
+.grp{margin-top:26px;font-size:19px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+details.r{border-bottom:1px solid var(--line)}details.r>summary{display:grid;grid-template-columns:4.6em minmax(0,1fr) 24px;gap:2px 14px;padding:16px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.kind{align-self:start;text-align:center;background:var(--sign);color:var(--on);font-weight:700;font-size:14px;border-radius:4px;padding:3px 0;margin-top:2px}.kind.b{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.r h4{margin:0;font-size:20px;font-weight:900;line-height:1.35}.r .amt{font-weight:700}.r .why{font-size:14px;color:var(--sub)}
+.r summary::after{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);margin:7px 0 0 5px}.r[open]>summary::after{transform:rotate(225deg);margin-top:12px}
+.r .t{grid-column:2}.body{padding:0 0 22px calc(4.6em + 14px)}.body>*+*{margin-top:12px}.body dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 14px}.body dt{font-weight:700}.body ul{padding-left:1.2em}
+.chk{font-size:14px;color:var(--sub)}.hide{color:var(--warn);font-weight:700}
+@media(max-width:640px){.body{padding-left:0}.body dl{grid-template-columns:minmax(0,1fr);gap:2px}.body dd{margin-bottom:8px}}
+</style>
+<main><section class="band" id="result"><div class="in">
+<p class="stop" id="stop" hidden></p>
+<h2 id="rt">制度の一覧</h2><p class="lead" id="rl">上で状況を選ぶと、あてはまりそうな順に絞り込みます。</p>
+<div id="list" aria-live="polite"><p>読み込んでいます。</p></div>
+</div></section>
+
+<style>
+#ask{background:var(--zone)}.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:18px 0 12px}
+.ex{display:flex;flex-wrap:wrap;gap:4px 18px}.ex button{background:none;border:0;padding:8px 0;color:var(--link);text-decoration:underline;text-align:left;min-height:44px}
+.ans>p{margin:18px 0 4px;font-weight:700}.src{margin-top:22px}.src h3{font-size:17px;margin-bottom:6px}
+blockquote{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:15px}blockquote a{display:inline-block;margin-top:4px;font-size:14px}mark{background:var(--sign);color:var(--on)}
+.ai{margin-top:18px;background:var(--bg);border-radius:6px;padding:16px}.ai p{white-space:pre-wrap}
+</style>
+<section class="band" id="ask"><div class="in"><h2>言葉で探す</h2>
+<p class="lead">困っていることを、ふだんの言葉で書いてください。制度の情報と公式ページの文章から、根拠になる部分を探して示します。</p>
+<form class="ask" id="af"><input class="box" id="aq" type="search" maxlength="200" placeholder="例: 会社を辞めて家賃が払えない" aria-label="困っていること"><button class="btn main">探す</button></form>
+<div class="ex" id="ex"></div><div class="ans" id="ans" aria-live="polite"></div>
+</div></section>
+
+<style>
+.town{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:18px 0;max-width:640px}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}.links a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
+</style>
+<section class="band" id="town"><div class="in"><h2>住んでいる街の制度</h2>
+<p class="lead">医療費の助成、就学援助、独自の給付金などは市区町村ごとに違い、このサイトの一覧には入っていません。街の名前を入れると、自治体の公式サイト（lg.jp）に絞ったGoogle検索を開けます。lg.jp を使っていない自治体もあるので、見つからなければ自治体のホームページも確認してください。</p>
+<div class="town"><input class="box" id="tn" maxlength="30" placeholder="例: 世田谷区" aria-label="市区町村名"></div>
+<div class="links" id="tl"></div>
+</div></section>
+
+<style>
+#news{background:var(--zone)}.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 16px;padding:12px 0;border-top:1px solid var(--line)}.row time,.row small{color:var(--sub);font-size:14px}.rows{margin-top:16px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:10px;margin:18px 0 8px}@media(max-width:560px){.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="news"><div class="in"><h2>国からの新しいお知らせ</h2>
+<p class="lead">厚生労働省・文部科学省・デジタル庁の発表から、給付や支援に関係しそうなものを自動で集めています。まだ一覧に入っていない新しい制度も、ここで見つかることがあります。</p>
+<div class="rows" id="nl"></div></div></section>
+
+<section class="band" id="biz"><div class="in"><h2>事業者向けの募集中の補助金</h2>
+<p class="lead">個人事業主や会社向けです。デジタル庁の補助金電子申請システム「Jグランツ」の公開データを使っています。</p>
+<div class="f"><input class="box" id="gq" type="search" placeholder="例: 省エネ、創業" aria-label="補助金を検索"><select class="box" id="ga" aria-label="地域"><option value="">すべての地域</option></select></div>
+<div class="rows" id="gl"></div></div></section></main>
+
+<style>
+#how{background:var(--sign);color:var(--on);--ink:#17150c;--bg:#fff;--sub:#3d3823;--link:#0b3f91;--line:#17150c;--warn:#8c1607}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px;margin:20px 0 28px;list-style:none}.steps li{border-top:3px solid var(--on);padding-top:10px}.steps b{display:block;font-size:18px;font-weight:900}
+#how summary{font-weight:700;padding:10px 0;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid;padding:7px 8px 7px 0;vertical-align:top}
+</style>
+<footer class="band" id="how"><div class="in"><h2>情報の確かめ方</h2>
+<p class="lead">このサイトには管理者がいません。その代わり、確認できない金額は表示しない仕組みにしています。</p>
+<ol class="steps">
+<li><b>毎日、公式ページを確認</b>掲載中の金額と条件が、公式ページに今も載っているかを自動で照合します。</li>
+<li><b>違っていたら隠す</b>一致しなければ金額と条件を消し、公式ページへの案内に切り替えます。</li>
+<li><b>確認が途切れても隠す</b>30日間確認できないとき、または年度の期限を過ぎたときも同じです。</li>
+<li><b>作文しない</b>検索結果には根拠になった公式ページの文章とリンクを付けます。</li></ol>
+<p>公的機関のサイトではありません。対象になるかどうかは、必ず公式の窓口で確認してください。給付金の手続きを装い、ATMの操作や手数料の振込を求める連絡は詐欺です。</p>
+<details><summary id="sts">確認の記録</summary><table><tbody id="st"></tbody></table></details>
+<p style="font-size:14px;margin-top:14px">出典: 各制度に記載した省庁などの公式ページ、Jグランツ（デジタル庁）。内容を要約・加工して作成しています。</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k==='class'?e.className=a[k]:k in e&&k!=='list'?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null&&x!==''));return e};
+const link=(u,t)=>{const ok=/^https:\/\//.test(u);return ok?E('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t):E('span',{},t)};
+const Q=[['年齢','radio',[['u20','19歳以下'],['mid','20〜59歳'],['a60','60〜64歳'],['a65','65歳以上']]],
+['家族','checkbox',[['preg','妊娠中・妊娠した'],['baby','3歳未満の子'],['child','3歳〜中学生の子'],['hs','高校生年代の子・本人'],['univ','大学・専門学校に進学／在学'],['single','ひとり親'],['childdis','障害のある子']]],
+['仕事','checkbox',[['employed','会社などで働いている'],['selfemp','自営業・フリーランス'],['quit','離職した・仕事がない'],['leave','病気やけがで休んでいる'],['care','家族の介護で休みたい'],['study','資格や学び直しを考えている']]],
+['困っていること','checkbox',[['living','生活費が足りない'],['rent','家賃が払えない'],['medical','医療費が高い'],['premium','年金保険料が払えない'],['disability','障害・長引く病気'],['disaster','災害で家に被害'],['loss','家族が亡くなった']]],
+['世帯の収入','radio',[['low','少ない（住民税が非課税くらい）'],['notlow','それ以上'],['','答えない']]]];
+const NAME=Object.fromEntries(Q.flatMap(q=>q[2]));
+$('qs').append(...Q.map(([t,ty,o],i)=>E('fieldset',{'aria-label':t},E('div',{class:'lg'},t),E('div',{class:'chips'},...o.map(([v,n])=>E('label',{},E('input',{type:ty,name:'q'+i,value:v,id:'q-'+(v||'none')}),E('span',{},n)))))));
+
+const today=new Date(),D=s=>{const m=/^(\d+)-(\d+)-(\d+)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},days=s=>D(s)?Math.floor((today-D(s))/864e5):9999,ja=s=>{const d=D(s);return d?`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`:'未確認'};
+let P=[],S={programs:{},feeds:{}},C=null;
+// 金額と条件を出してよいか
+const trust=p=>{const s=S.programs[p.id]||{};if(s.state==='gone')return'公式ページが移動または終了した可能性があります。';if(s.state!=='ok')return'公式ページの内容が変わった可能性があります。';if(days(s.confirmed)>30)return'最近の確認がとれていません。';if(p.until&&today>new Date(D(p.until).getTime()+864e5))return'年度が替わり、金額や条件が変わった可能性があります。';return''};
+const amount=p=>p.amount.replace(/\{(\w)\}/g,(_,k)=>(S.programs[p.id]?.vals||{})[k]||'—');
+const row=(p,why,open)=>{const bad=trust(p),s=S.programs[p.id]||{};
+ return E('details',{class:'r',open:!!open},E('summary',{},E('span',{class:'kind'+(p.kind==='給付'?'':' b')},p.kind),E('div',{},E('h4',{},p.name),bad?E('p',{class:'hide'},'金額は公式ページで確認してください'):p.amount?E('p',{class:'amt'},amount(p)):'',why?E('p',{class:'why'},why):'')),
+ E('div',{class:'body'},E('p',{},p.summary),bad?E('p',{class:'hide'},bad+'古い金額や条件を出さないよう、表示を止めています。'):'',
+ E('dl',{},...(bad?[]:[E('dt',{},'主な条件'),E('dd',{},E('ul',{},...p.cond.map(c=>E('li',{},c))))]),E('dt',{},'相談・申請先'),E('dd',{},p.contact),E('dt',{},'情報の元'),E('dd',{},p.org)),
+ E('a',{class:'btn main',href:p.url,target:'_blank',rel:'noopener noreferrer'},p.url.endsWith('.pdf')?'公式資料を開く（PDF）':'公式ページを開く'),
+ E('p',{class:'chk'},'公式ページとの一致を最後に確認した日: '+ja(s.confirmed))))};
+
+const picked=()=>new Set([...document.querySelectorAll('#qs input:checked')].map(i=>i.value).filter(Boolean));
+function render(){const t=picked(),L=$('list');L.replaceChildren();
+ const hit=(g)=>g.filter(w=>w.every(x=>t.has(x))).sort((a,b)=>b.length-a.length)[0];
+ const why=w=>'理由: '+w.map(x=>NAME[x]).join('、');
+ if(!t.size){$('rt').textContent='制度の一覧';$('rl').textContent=`上で状況を選ぶと、あてはまりそうな順に絞り込みます。現在 ${P.length} 制度を掲載しています。`;$('count').textContent='候補を見る';L.append(...P.map(p=>row(p)));return}
+ // 年齢・収入が明らかに合わないものは外す
+ const out=p=>(t.has('notlow')&&['seikatsuhogo'].includes(p.id))||(t.has('u20')&&p.id==='tokushou')||(t.has('a65')&&['kihonteate','shougainenkin','kokunenmenjo'].includes(p.id))||(t.has('a60')&&p.id==='kokunenmenjo');
+ const A=[],B=[];for(const p of P){if(out(p))continue;const w=hit(p.when),m=!w&&hit(p.maybe);if(w)A.push([p,w]);else if(m)B.push([p,m])}
+ A.sort((a,b)=>b[1].length-a[1].length);
+ const n=A.length+B.length;$('rt').textContent=n?`候補が ${n} 件あります`:'あてはまる候補は見つかりませんでした';$('count').textContent=n?`候補 ${n} 件を見る`:'結果を見る';
+ $('rl').textContent=n?'選んだ状況から機械的に選んだ候補です。実際に使えるかどうかは、窓口で確認してください。':'ほかの状況も選ぶか、言葉で探してみてください。市区町村の独自制度がある場合もあります。';
+ if(A.length)L.append(E('h3',{class:'grp'},'選んだ状況に合う制度'),...A.map(([p,w])=>row(p,why(w))));
+ if(B.length)L.append(E('h3',{class:'grp'},'ほかの条件しだいで使えるかもしれない制度'),...B.map(([p,w])=>row(p,why(w))))}
+$('qs').addEventListener('change',render);$('qs').addEventListener('submit',e=>e.preventDefault());$('clear').onclick=()=>{$('qs').reset();render()};
+
+// ---- 言葉で探す: 2文字単位のBM25 + 言い換え辞書
+const nz=s=>s.normalize('NFKC').toLowerCase().replace(/[\s、。・,.!?！？「」()（）]/g,' ');
+const STOP=/^(する|した|して|たい|ない|です|ます|から|ので|けど|ある|いる|って|られ|れる|ませ|ません|こと|もの|など|どう|すれ|れば|ばい|いい|もら|らえ|える|くだ|ださ|さい|とき|その|この|ても|でも|には|では|とは|を|が|に|の|は|で|と|も)$/;
+const grams=s=>{const o=[];for(const w of nz(s).split(' ')){if(/^[a-z0-9]+$/.test(w)){o.push(w);continue}for(let i=0;i<w.length-1;i++){const g=w.slice(i,i+2);if(!STOP.test(g)&&!/^[ぁ-ん]{2}$/.test(g))o.push(g)}}return o};
+const SYN=[[/(会社|仕事).{0,4}(辞め|やめ|退職|クビ|くび)|解雇|失業|無職|リストラ/,'離職 失業保険 基本手当'],[/(お金|おかね|金).{0,3}(ない|無い|足り)|食べ(る|物|もの)|生活(できない|苦)|貧乏|困窮/,'生活費 困窮 自立相談支援 生活保護'],[/家賃|アパート|追い出/,'家賃 住居確保給付金'],[/うつ|鬱|適応障害|休職|働けな/,'傷病手当金 病気 休職 障害年金'],[/入院|手術|病院代|治療|医療費/,'医療費 高額療養費'],[/シングル|母子|父子|離婚|ひとり親|一人親/,'ひとり親 児童扶養手当'],[/妊娠|出産|産む|赤ちゃん/,'妊娠 出産'],[/介護/,'介護 介護休業'],[/地震|台風|洪水|水害|災害|全壊/,'災害 被災者生活再建'],[/育休|産休/,'育児休業 出産手当金'],[/発達障害|療育/,'障害児 特別児童扶養手当'],[/葬式|葬儀|亡くな/,'埋葬料 葬儀'],[/高校/,'高校 授業料 就学支援金'],[/大学|専門学校|奨学金/,'大学 修学支援 奨学金'],[/資格|スキル|学び直|リスキリング/,'資格 講座 教育訓練給付'],[/年金.{0,6}(払え|滞納|未納)/,'国民年金保険料 免除'],[/年金.{0,8}(生活|少な|足り|暮ら)/,'年金生活者支援給付金 年金が少ない 上乗せ'],[/借り|貸し|融資|ローン/,'貸付 生活福祉資金']];
+let idx=null;
+function build(){const docs=P.map(p=>({p:p.id,t:[p.name,p.name,p.kw,p.kw,p.summary,p.cond.join(' '),p.kind].join(' ')})).concat((C||[]).flatMap(c=>c.p.slice(0,1).map(i=>({p:i,ps:c.p,u:c.u,q:c.t,t:c.t}))));
+ const df=new Map();for(const d of docs){d.tf=new Map();const g=grams(d.t);d.n=g.length;for(const x of g)d.tf.set(x,(d.tf.get(x)||0)+1);for(const x of d.tf.keys())df.set(x,(df.get(x)||0)+1)}
+ const avg=docs.reduce((a,d)=>a+d.n,0)/docs.length;idx={docs,df,avg,N:docs.length}}
+function search(q){const add=SYN.filter(s=>s[0].test(q.normalize('NFKC'))).map(s=>s[1]).join(' '),w=new Map();for(const g of grams(q))w.set(g,1);for(const g of grams(add))w.set(g,Math.max(w.get(g)||0,.8));
+ const sc=d=>{let s=0;for(const[g,k]of w){const f=d.tf.get(g);if(f)s+=k*Math.log(1+(idx.N-idx.df.get(g)+.5)/(idx.df.get(g)+.5))*f*2.2/(f+1.2*(.25+.75*d.n/idx.avg))}return s};
+ const all=idx.docs.map(d=>[d,sc(d)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),ps=all.filter(x=>!x[0].q),top=ps[0]?.[1]||0;
+ const progs=top<3.2?[]:ps.filter(x=>x[1]>=top*.42).slice(0,5).map(x=>P.find(p=>p.id===x[0].p)),ids=new Set(progs.map(p=>p.id));
+ // 照合に失敗している制度の本文は、古い可能性があるので引用しない
+ const quotes=all.filter(x=>x[0].q&&x[0].ps.some(i=>ids.has(i)&&!trust(P.find(p=>p.id===i)))).slice(0,3).map(x=>x[0]);return{progs,quotes,w}}
+const hl=(t,w)=>{const m=new Uint8Array(t.length),l=t.toLowerCase();for(const g of w.keys())for(let i=l.indexOf(g);i>=0;i=l.indexOf(g,i+1))m.fill(1,i,i+g.length);const o=[];let i=0;while(i<t.length){let j=i;while(j<t.length&&m[j]===m[i])j++;o.push(m[i]?E('mark',{},t.slice(i,j)):t.slice(i,j));i=j}return o};
+async function ask(q){q=q.trim();const A=$('ans');if(!q||!P.length)return;$('aq').value=q;if(C===null){A.replaceChildren(E('p',{},'公式ページの文章を読み込んでいます。'));C=await get('corpus.json',[]);idx=null}if(!idx)build();
+ const{progs,quotes,w}=search(q);A.replaceChildren();
+ if(!progs.length){A.append(E('p',{},'掲載中の制度からは、根拠のある候補を見つけられませんでした。'),E('div',{},'別の言い方で試すか、お住まいの市区町村の窓口に相談してください。生活の困りごと全般は、次の窓口で受け付けています。'),row(P.find(p=>p.id==='jiritsusoudan')));return}
+ A.append(E('p',{},`関係がありそうな制度は「${progs[0].name}」${progs.length>1?`など ${progs.length} 件`:''}です。`),...progs.map((p,i)=>row(p,'',i===0)));
+ if(quotes.length)A.append(E('div',{class:'src'},E('h3',{},'根拠になった公式ページの文章'),...quotes.map(d=>E('blockquote',{},...hl(d.q.length>260?d.q.slice(0,260)+'…':d.q,w),E('br'),link(d.u,(P.find(p=>p.url===d.u)?.org||'公式')+'のページで読む')))));
+ local(q,progs,quotes,A)}
+// ---- 端末内のAIがあるブラウザだけ、集めた根拠を要約する（外部には送らない）
+async function local(q,progs,quotes,A){try{const L=self.LanguageModel;if(!L)return;const o={expectedInputs:[{type:'text',languages:['ja']}],expectedOutputs:[{type:'text',languages:['ja']}]};if(await L.availability(o)==='unavailable'||!A.isConnected||$('aq').value!==q)return;
+ const b=E('button',{class:'btn',type:'button'},'この端末のAIで要約する'),out=E('p',{}),box=E('div',{class:'ai'},b,out);A.append(box);
+ b.onclick=async()=>{b.disabled=true;out.textContent='要約しています。初回はAIの準備に時間がかかります。';try{
+  const ctx=progs.map(p=>`【${p.name}】${p.summary}${trust(p)?'（金額・条件は公式ページで要確認）':` 条件: ${p.cond.join('／')} 金額: ${amount(p)||'記載なし'}`} 相談先: ${p.contact}`).join('\n')+'\n'+quotes.map(d=>d.q).join('\n');
+  const s=await L.create({...o,initialPrompts:[{role:'system',content:'公的支援制度の案内係です。渡された資料だけを使い、日本語で3文以内にまとめます。資料にないことは書かず、受給できるとは断定しません。制度名と相談先を必ず入れます。'}]});
+  const r=await s.prompt(`資料:\n${ctx}\n\n相談: ${q}`);s.destroy?.();
+  const N=x=>x.normalize('NFKC').replace(/[,\s]/g,''),src=N(ctx),nums=N(r).match(/\d+(\.\d+)?/g)||[],have=new Set(src.match(/\d+(\.\d+)?/g)||[]);
+  out.textContent=nums.every(n=>have.has(n))&&progs.some(p=>r.includes(p.name.replace(/（.*/,'')))?r+'\n\nAIによる要約です。正確な内容は上の公式ページで確認してください。':'根拠と一致しない内容が含まれたため、要約の表示をやめました。上の制度情報をご覧ください。';b.remove()}catch{out.textContent='この端末では要約できませんでした。上の制度情報をご覧ください。'}}}catch{}}
+$('af').onsubmit=e=>{e.preventDefault();ask($('aq').value)};
+$('ex').append(...['会社を辞めて家賃が払えない','うつで休職している','ひとり親で資格を取りたい','手術で医療費が高い'].map(t=>E('button',{type:'button',onclick:()=>ask(t)},t)));
+
+// ---- 街
+const T=['給付金','子ども 医療費助成','就学援助','高齢者 助成','障害者 手当','生活困窮 相談窓口'];
+function town(){const n=$('tn').value.trim();$('tl').replaceChildren(...T.map(k=>link('https://www.google.com/search?q='+encodeURIComponent(`${n||'市区町村'} ${k} site:lg.jp`),`${n||'街の名前'}の「${k}」を検索`)))}
+$('tn').oninput=town;town();
+
+// ---- 新着・補助金・記録
+function news(N){$('nl').replaceChildren(...(N.length?N.slice(0,20).map(n=>E('div',{class:'row'},E('time',{},ja(n.date)),E('div',{},link(n.url,n.title),E('br'),E('small',{},n.org)))):[E('p',{},'お知らせはまだありません。公開後、最初の自動更新から表示されます。')]))}
+let G=[];const yen=m=>m>=1e8?(m/1e8).toLocaleString('ja-JP',{maximumFractionDigits:1})+'億円':m>=1e4?(m/1e4).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円':m.toLocaleString()+'円';
+function grants(){const q=nz($('gq').value).trim(),a=$('ga').value,t=ja0();const r=G.filter(g=>g.e>=t&&(!q||q.split(/\s+/).every(w=>nz(g.t).includes(w)))&&(!a||g.a.includes(a)||g.a.includes('全国')));
+ $('gl').replaceChildren(E('p',{class:'lead'},G.length?`${r.length} 件${r.length>30?'（締切が近い30件を表示）':''}`:'補助金のデータはまだありません。公開後、最初の自動更新から表示されます。'),...r.slice(0,30).map(g=>E('div',{class:'row'},E('time',{},ja(g.e)+'まで'),E('div',{},link('https://www.jgrants-portal.go.jp/subsidy/'+encodeURIComponent(g.id),g.t),E('br'),E('small',{},[g.m?'上限 '+yen(g.m):'',g.a.length>40?g.a.slice(0,40)+'…':g.a,g.n].filter(Boolean).join('　'))))))}
+const ja0=()=>`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+$('gq').oninput=grants;$('ga').onchange=grants;
+$('ga').append(...'北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ').map(x=>E('option',{value:x},x)));
+function record(){const L={ok:'一致',changed:'要確認',gone:'ページなし',unreachable:'未確認'},n=P.filter(p=>!trust(p)).length;$('sts').textContent=`確認の記録（${P.length} 制度のうち ${n} 制度が公式ページと一致。最終更新 ${ja(S.generated)}）`;
+ $('st').replaceChildren(...P.map(p=>{const s=S.programs[p.id]||{};return E('tr',{},E('td',{},link(p.url,p.name)),E('td',{},trust(p)&&s.state==='ok'?'期限切れ':L[s.state]||'未確認'),E('td',{},ja(s.confirmed)))}));
+ if(days(S.generated)>7){$('stop').hidden=false;$('stop').textContent=`自動更新が ${days(S.generated)} 日間止まっています。最新の情報は公式ページで確認してください。`}}
+async function get(f,d){try{const r=await fetch('data/'+f,{cache:'no-cache'});if(!r.ok)throw 0;return await r.json()}catch{return d}}
+(async()=>{const[p,s,n,g]=await Promise.all([get('programs.json',null),get('status.json',null),get('news.json',[]),get('grants.json',{items:[]})]);news(n);G=g.items||[];grants();
+ if(!p){$('list').textContent='制度の情報を読み込めませんでした。時間をおいて開き直してください。';return}P=p;if(s)S=s;render();record()})();
+}
+</script></body></html>

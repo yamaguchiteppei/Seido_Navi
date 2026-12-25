@@ -1,0 +1,230 @@
+{
+ "generated": "2026-12-26T06:40+09:00",
+ "initial": true,
+ "programs": {
+  "jidouteate": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "ninpu": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "ichijikin": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "shussanteate": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "ikukyu": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "shusseigo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "jitan": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "daredemo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "ikujimenjo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "jidoufuyou": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "jiritsukunren": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "koushoku": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "tokuji": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {
+    "a": "58,450",
+    "b": "38,930"
+   }
+  },
+  "shougaiji": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {
+    "a": "16,560"
+   }
+  },
+  "tokushou": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {
+    "a": "30,450"
+   }
+  },
+  "shougainenkin": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "nenkinseikatsu": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kounenrei": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kokunenmenjo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "koukou": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "shougaku": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "shuugakushien": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kihonteate": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kyushokusha": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kyouikukunren": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kunrenkyuka": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kaigo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "shoubyou": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "kougaku": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "maisou": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "juukyo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "jiritsusoudan": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "fukushishikin": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "seikatsuhogo": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "hisaisha": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  },
+  "oukyuu": {
+   "state": "ok",
+   "confirmed": "2026-12-26",
+   "checked": "2026-12-26",
+   "vals": {}
+  }
+ },
+ "feeds": {}
+}
